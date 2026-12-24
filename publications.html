@@ -1,53 +1,23 @@
 ---
+layout: default
+title: Publications
+permalink: /publications/
+redirect_from: /publications.html
 ---
-{% assign data = site.data.content %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Publications of {{ data.profile.name }}">
-    <title>Publications | {{ data.profile.name }}</title>
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=12">
-    <script>
-      window.MathJax = {
-        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
-        options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
-      };
-    </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  </head>
-  <body>
-    <div class="site-shell">
-      <header class="masthead" id="top">
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="{{ '/' | relative_url }}">Home</a>
-          {% if data.show_sections.research %}<a href="{{ '/' | relative_url }}#research">Research</a>{% endif %}
-          <a href="{{ '/publications.html' | relative_url }}" aria-current="page">Publications</a>
-          {% if data.show_sections.experience %}<a href="{{ '/' | relative_url }}#experience">Experience</a>{% endif %}
-          <a href="{{ '/activities.html' | relative_url }}">Activities</a>
-          <a href="{{ '/others.html' | relative_url }}">Others</a>
-        </nav>
-      </header>
-
-      <main class="standalone-main">
-        <section class="section standalone-section" aria-labelledby="publications-title">
-          <div class="section-heading"><h1 class="page-title" id="publications-title">Publications</h1></div>
-          {% if data.publication_profiles and data.publication_profiles.size > 0 %}
-            <p class="publication-profiles">My research is also available on {% for profile in data.publication_profiles %}<a href="{{ profile.url }}">{{ profile.name }}</a>{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}{% endfor %}.</p>
-          {% endif %}
-          {% include publication-list.html items=data.publications %}
-
-          {% if data.other_writing and data.other_writing.size > 0 %}
-            <section class="other-writing" aria-labelledby="other-writing-title">
-              <h2 id="other-writing-title">Other writings</h2>
-              {% include publication-list.html items=data.other_writing %}
-            </section>
-          {% endif %}
-        </section>
-      </main>
-
-      <footer><p>© {{ 'now' | date: '%Y' }} {{ data.profile.name }}</p><a href="#top">Back to top ↑</a></footer>
-    </div>
-  </body>
-</html>
+<div class="wrap page">
+<h1>Publications</h1><p class="order">ordered by first arXiv version</p>
+{% assign groups = 'papers,other' | split: ',' %}{% for g in groups %}
+<section class="rows"><h2>{% if g == 'papers' %}Papers{% else %}Thesis and reports{% endif %}</h2>
+<ol class="list papers">
+{%- assign last = 0 -%}
+{%- for p in site.data.publications[g] %}
+  <li{% if p.year != last %} class="first"{% endif %}><time>{% if p.year != last %}{{ p.year }}{% endif %}</time>
+    <div><h3>{{ p.title }}</h3>
+    <p>{% if p.with %}with {{ p.with }} · {% endif %}{% if p.venue == 'Preprint' or g == 'other' %}{{ p.venue }}{% else %}<em>{{ p.venue }}</em>{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}</p>
+    <span class="go">{% if p.arxiv %}<a href="{{ p.arxiv }}">arXiv</a>{% endif %}{% if p.published %}<a href="{{ p.published }}">{% if g == 'other' %}Library{% else %}Journal{% endif %}</a>{% endif %}</span>
+    {% if p.note %}<details><summary>Comment</summary><p>{{ p.note }}</p></details>{% endif %}</div>
+  </li>{% assign last = p.year %}
+{%- endfor %}
+</ol>
+</section>{% endfor %}
+</div>

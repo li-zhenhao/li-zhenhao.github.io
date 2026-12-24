@@ -1,0 +1,39 @@
+# 首页的全部文字
+
+name: Zhenhao Li
+name_zh: 李震昊
+motto: Math PhD, possibly of the last generation
+role: >-
+  From Mar. to Dec. 2026 I am a postdoc at Bielefeld University, with [Matthias Erbar](https://www.uni-bielefeld.de/fakultaeten/mathematik/ag/erbar).
+  In Feb. 2027 I will move to SISSA in Trieste, as a postdoc in the group of [Nicola Gigli](https://www.math.sissa.it/users/nicola-gigli/index.html).
+email: zhenhao.li(at)math.uni-bielefeld.de
+
+profiles:
+  - { name: arXiv, url: "https://arxiv.org/a/li_z_33.html" }
+  - { name: Google Scholar, url: "https://scholar.google.com/citations?user=k0apv5IAAAAJ&hl=en" }
+  - { name: zbMATH, url: "https://zbmath.org/authors/li.zhenhao" }
+
+research:
+  intro: >-
+    I am interested in geometric analysis on metric measure spaces (including weighted Riemannian manifolds, discrete graphs, and (R)CD spaces) and in various problems related to optimal transport.
+  themes:
+    - title: PDEs and optimal transport
+      short: PDEs
+      text: Especially the superposition principle and gradient flows.
+    - title: Synthetic curvature
+      short: Curvature
+      text: Various synthetic characterizations of curvature and their connections.
+    - title: Rigidity phenomena
+      short: Rigidity
+      text: Sharpness of functional/geometric inequalities, and the geometry constrained by curvature bounds.
+
+education:
+  - when: Oct. 2021 – Feb. 2026
+    title: Ph.D., Bielefeld University
+    text: Supervised by [Matthias Erbar](https://www.uni-bielefeld.de/fakultaeten/mathematik/ag/erbar)
+  - when: Oct. 2018 – Aug. 2021
+    title: M.Sc., University of Bonn
+    text: Supervised by [Karl-Theodor Sturm](https://wt.iam.uni-bonn.de/sturm/home)
+  - when: Sep. 2014 – Jun. 2018
+    title: B.Sc., University of Science and Technology of China
+    text: Supervised by [Zuoqin Wang](https://staff.ustc.edu.cn/~wangzuoq/)

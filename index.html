@@ -1,107 +1,29 @@
 ---
+layout: default
 ---
-{% assign data = site.data.content %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Academic homepage of {{ data.profile.name }}">
-    <title>{{ data.profile.name }} | {{ data.profile.field }}</title>
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=12">
-    <script>
-      window.MathJax = {
-        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
-        options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
-      };
-    </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  </head>
-  <body>
-    <div class="site-shell">
-      <header class="masthead" id="top">
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="{{ '/' | relative_url }}" aria-current="page">Home</a>
-          {% if data.show_sections.research %}<a href="#research">Research</a>{% endif %}
-          <a href="{{ '/publications.html' | relative_url }}">Publications</a>
-          {% if data.show_sections.experience %}<a href="#experience">Experience</a>{% endif %}
-          <a href="{{ '/activities.html' | relative_url }}">Activities</a>
-          <a href="{{ '/others.html' | relative_url }}">Others</a>
-        </nav>
-      </header>
-
-      <main>
-        <section class="intro" aria-labelledby="page-title">
-          <div class="intro-copy">
-            {% if data.profile.field != empty %}<p class="eyebrow">{{ data.profile.field }}</p>{% endif %}
-            <h1 id="page-title">{{ data.profile.name }}</h1>
-            <div class="profile-overview">
-              {% if data.profile.photo != empty %}
-                <figure class="profile-portrait">
-                  <img class="profile-photo" src="{{ data.profile.photo | relative_url }}" alt="{{ data.profile.photo_alt }}" width="530" height="586">
-                </figure>
-              {% endif %}
-              <div class="profile-bio">
-                {% if data.profile.introduction_sections and data.profile.introduction_sections.size > 0 %}
-                  {% for item in data.profile.introduction_sections %}
-                    <section class="bio-section">
-                      {% if item.title and item.title != empty %}<h2>{{ item.title }}</h2>{% endif %}
-                      {% if item.text and item.text != empty %}<div>{{ item.text | markdownify }}</div>{% endif %}
-                    </section>
-                  {% endfor %}
-                {% elsif data.profile.introduction != empty %}
-                  <div class="lead">{{ data.profile.introduction | markdownify }}</div>
-                {% endif %}
-              </div>
-            </div>
-          </div>
-          <aside class="contact" aria-label="Profile details">
-            {% if data.profile.affiliation != empty %}<p class="affiliation">{{ data.profile.affiliation }}</p>{% endif %}
-            {% if data.profile.department != empty %}<p>{{ data.profile.department }}</p>{% endif %}
-            {% if data.profile.location != empty %}<p>{{ data.profile.location }}</p>{% endif %}
-            <div class="email-list">
-              {% if data.profile.email != empty %}<a href="mailto:{{ data.profile.email }}">{{ data.profile.email }}</a>{% endif %}
-              {% if data.profile.email2 != empty %}<a href="mailto:{{ data.profile.email2 }}">{{ data.profile.email2 }}</a>{% endif %}
-            </div>
-            {% if data.profile.cv != empty %}<p class="sidebar-cv"><a href="{{ data.profile.cv | relative_url }}">Curriculum vitae</a></p>{% endif %}
-            {% if data.education.size > 0 %}
-              <div class="sidebar-section">
-                <h2>Education</h2>
-                {% for item in data.education %}
-                  <div class="education-item">
-                    <h3>{{ item.degree }}</h3>
-                    {% if item.institution and item.institution != empty %}<p>{{ item.institution }}</p>{% endif %}
-                    {% if item.supervisor and item.supervisor.name and item.supervisor.name != empty %}
-                      <p class="education-supervisor">Supervisor: {% if item.supervisor.url and item.supervisor.url != empty %}<a href="{{ item.supervisor.url }}">{{ item.supervisor.name }}</a>{% else %}{{ item.supervisor.name }}{% endif %}</p>
-                    {% endif %}
-                    {% if item.years and item.years != empty %}<p class="education-years">{{ item.years }}</p>{% endif %}
-                  </div>
-                {% endfor %}
-              </div>
-            {% endif %}
-          </aside>
-        </section>
-
-        {% if data.show_sections.research %}
-          <section class="section" id="research" aria-labelledby="research-title">
-            <div class="section-heading"><h2 id="research-title">Research</h2></div>
-            <div class="research-grid">
-              {% for area in data.research %}<article><h3>{{ area.title }}</h3><div>{{ area.description | markdownify }}</div></article>{% endfor %}
-            </div>
-          </section>
-        {% endif %}
-
-        {% if data.show_sections.experience %}
-          <section class="section" id="experience" aria-labelledby="experience-title">
-            <div class="section-heading"><h2 id="experience-title">Experience</h2></div>
-            <div class="timeline">
-              {% for item in data.experience %}<article><p class="years">{{ item.years }}</p><div><h3>{{ item.position }}</h3><p>{{ item.institution }}</p></div></article>{% endfor %}
-            </div>
-          </section>
-        {% endif %}
-      </main>
-
-      <footer><p>© {{ 'now' | date: '%Y' }} {{ data.profile.name }}</p><a href="#top">Back to top ↑</a></footer>
-    </div>
-  </body>
-</html>
+{% assign me = site.data.home %}
+<div class="wrap home">
+<section class="hero">
+  <div>
+    <h1>{{ me.name }} <span lang="zh-CN">{{ me.name_zh }}</span></h1>
+    <p class="motto">{{ me.motto }}</p>
+    <p class="links"><a href="#" onclick="this.href = 'mailto:' + this.textContent.replace('(at)', '@')">{{ me.email }}</a>{% for p in me.profiles %}<a href="{{ p.url }}">{{ p.name }}</a>{% endfor %}</p>
+    <div class="role">{{ me.role | markdownify }}</div>
+  </div>
+  <img src="/assets/portrait.jpg" alt="Portrait of {{ me.name }} by a mountain lake" width="530" height="586">
+</section>
+<div class="two">
+<section>
+  <h2>Research</h2>
+  <p>{{ me.research.intro }}</p>
+  <details class="themes"><summary>{% for t in me.research.themes %}{{ t.short }}{% unless forloop.last %} <i>·</i> {% endunless %}{% endfor %}</summary>
+  <dl>{% for t in me.research.themes %}<dt>{{ t.title }}</dt><dd>{{ t.text }}</dd>{% endfor %}</dl></details>
+</section>
+<section>
+  <h2>Education</h2>
+  <ol class="path">{% for p in me.education %}
+    <li><time>{{ p.when }}</time><div><h3>{{ p.title }}</h3><div class="small">{{ p.text | markdownify }}</div></div></li>{% endfor %}
+  </ol>
+</section>
+</div>
+</div>

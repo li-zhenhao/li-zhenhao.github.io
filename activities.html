@@ -1,40 +1,31 @@
 ---
+layout: default
+title: Activities
+permalink: /activities/
+redirect_from: /activities.html
 ---
-{% assign data = site.data.content %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Professional activities of {{ data.profile.name }}">
-    <title>Professional activities | {{ data.profile.name }}</title>
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=12">
-  </head>
-  <body>
-    <div class="site-shell">
-      <header class="masthead" id="top">
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="{{ '/' | relative_url }}">Home</a>
-          {% if data.show_sections.research %}<a href="{{ '/' | relative_url }}#research">Research</a>{% endif %}
-          <a href="{{ '/publications.html' | relative_url }}">Publications</a>
-          {% if data.show_sections.experience %}<a href="{{ '/' | relative_url }}#experience">Experience</a>{% endif %}
-          <a href="{{ '/activities.html' | relative_url }}" aria-current="page">Activities</a>
-          <a href="{{ '/others.html' | relative_url }}">Others</a>
-        </nav>
-      </header>
-
-      <main class="standalone-main">
-        <section class="section standalone-section" aria-labelledby="activities-title">
-          <div class="section-heading"><h1 class="page-title" id="activities-title">Professional activities</h1></div>
-          <div class="activity-list">
-            {% if data.activities.conferences.size > 0 %}<article><h2 class="activity-label">Workshops and seminars</h2><div>{% for item in data.activities.conferences %}<p><strong>{{ item.event }}</strong>{% if item.role and item.role != empty %} · {{ item.role }}{% endif %}{% if item.details and item.details != empty %}<br>{{ item.details }}{% endif %}</p>{% endfor %}</div></article>{% endif %}
-            {% if data.activities.service.size > 0 %}<article><h2 class="activity-label">Teaching</h2><div>{% for item in data.activities.service %}<p><strong>{{ item.activity }}</strong>{% if item.details and item.details != empty %}<br>{{ item.details }}{% endif %}</p>{% endfor %}</div></article>{% endif %}
-            {% if data.activities.refereeing.size > 0 %}<article><h2 class="activity-label">Journal refereeing</h2><div>{% for item in data.activities.refereeing %}<p>{{ item.journal }}{% if item.years and item.years != empty %} · {{ item.years }}{% endif %}</p>{% endfor %}</div></article>{% endif %}
-          </div>
-        </section>
-      </main>
-
-      <footer><p>© {{ 'now' | date: '%Y' }} {{ data.profile.name }}</p><a href="#top">Back to top ↑</a></footer>
-    </div>
-  </body>
-</html>
+{% assign me = site.data.activities %}
+<div class="wrap page">
+<h1>Activities</h1>
+<section class="rows"><h2>Talks</h2>
+<ol class="list">{% for t in me.talks %}
+  <li><time>{{ t.when }}</time><div><h3><em>{{ t.talk }}</em></h3><p><a href="{{ t.link }}">{{ t.title }}</a>, {{ t.place }}</p></div></li>{% endfor %}
+</ol></section>
+<section class="rows"><h2>Attended</h2><div>
+<ol class="list oneline">{% for t in me.attended %}
+  <li><time>{{ t.when }}</time><div><h3><a href="{{ t.link }}">{{ t.title }}</a></h3><p>{{ t.place }}</p></div></li>{% endfor %}
+</ol>
+<details class="more"><summary>We may also have met at</summary>
+<ol class="list oneline">{% for t in me.met %}
+  <li><time>{{ t.when }}</time><div><h3><a href="{{ t.link }}">{{ t.title }}</a></h3><p>{{ t.place }}</p></div></li>{% endfor %}
+</ol>
+</details></div></section>
+<section class="rows"><h2>Teaching</h2>
+<div>{% assign n = 0 %}{% for t in me.teaching %}{% assign n = n | plus: t.courses.size %}{% endfor %}
+<p>Tutor at Bielefeld University, {{ me.teaching.last.when }} to {{ me.teaching.first.when }}</p>
+<details class="more"><summary>All {{ n }} courses</summary>
+<ol class="list">{% for t in me.teaching %}
+  <li><time>{{ t.when }}</time><p>{% for c in t.courses %}<a href="{{ c.url }}">{{ c.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p></li>{% endfor %}
+</ol></details></div></section>
+<section class="rows"><h2>Refereeing</h2><p>{% for j in me.refereeing %}<em>{{ j }}</em>{% unless forloop.last %}, {% endunless %}{% endfor %}</p></section>
+</div>

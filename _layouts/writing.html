@@ -1,0 +1,64 @@
+---
+layout: default
+---
+<article class="wrap sheet {{ page.form | default: 'prose' }}" lang="{% if page.lang == 'zh' %}zh-CN{% else %}{{ page.lang | default: 'en' }}{% endif %}">
+  <header>
+    <h1>{{ page.title }}</h1>
+    <p class="meta">{% include when.html when=page.when lang=page.lang %}{% if page.status %} · {{ page.status }}{% endif %}</p>
+  </header>
+  {%- if page.form == 'poem' %}
+  <div class="pieces">
+    {%- assign parts = content | split: '<h2' %}
+    {%- for part in parts %}{% assign p = part | strip %}{% if p != '' %}
+    <section>{% unless forloop.first %}<h2{% endunless %}{{ part }}</section>{% endif %}{% endfor %}
+  </div>
+  {%- else %}
+  <div class="body">{{ content }}</div>
+  {%- endif %}
+  <p class="back"><a href="/writing/">{% if page.lang == 'zh' %}全部文字{% else %}All writing{% endif %}</a></p>
+</article>
+{%- if page.form != 'poem' %}
+<script>
+// Contents list beside a long piece, built from its headings
+function contents(article) {
+  const heads = [...article.querySelectorAll('.body h2')];
+  if (heads.length < 3) return;
+  const nav = document.createElement('nav');
+  nav.className = 'toc';
+  nav.setAttribute('aria-label', 'Contents');
+  heads.forEach((h, i) => {
+    h.id = h.id || 'part-' + (i + 1);
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    nav.append(a);
+  });
+  article.querySelector('.body').before(nav);
+}
+contents(document.querySelector('article'));
+</script>
+{%- endif %}
+{%- if content contains '\(' or content contains '\[' %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<script>
+// Formulas
+function math(root) {
+  renderMathInElement(root, { throwOnError: false, delimiters: [
+    { left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false } ] });
+  // Keep a comma or full stop on the same line as the formula before it
+  root.querySelectorAll('.katex').forEach(k => {
+    const next = k.closest('.katex-display') ? null : (k.nextSibling || k.parentNode.nextSibling);
+    const mark = next && next.nodeType === 3 && next.data.match(/^[,.;:!?)，。；：！？）]+/);
+    if (!mark) return;
+    const box = document.createElement('span');
+    box.className = 'keep';
+    k.replaceWith(box);
+    box.append(k, mark[0]);
+    next.data = next.data.slice(mark[0].length);
+  });
+}
+addEventListener('DOMContentLoaded', () => math(document.querySelector('article')));
+</script>
+{%- endif %}

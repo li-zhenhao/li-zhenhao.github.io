@@ -1,34 +1,13 @@
-# Zhenhao Li — GitHub Pages homepage
+# li-zhenhao.github.io
 
-## Publish the site
+Jekyll 网站，GitHub Pages 自动生成，不需要在本地安装任何东西。
 
-1. Create a public repository named `<your-github-username>.github.io`.
-2. Upload the **contents** of this folder to the root of that repository.
-3. Open `Settings` → `Pages`.
-4. Choose `Deploy from a branch`, `main`, and `/(root)`.
-5. Save and wait a few minutes.
+| 要改什么 | 在哪里 |
+| --- | --- |
+| 诗、文章 | 打开网站的 `/write/`（页脚的 Edit），或直接改 `_writing/`，一篇一个文件 |
+| 论文 | `_data/publications.yml` |
+| 报告、会议、教学、审稿 | `_data/activities.yml` |
+| 首页 | `_data/home.yml` |
+| 颜色、字体、间距 | `assets/site.css` |
 
-## Edit your information
-
-Open `_data/content.yml` on GitHub, click the pencil icon, edit the text, and
-commit the change. This is normally the only file you need to edit.
-
-## Add a portrait or other image
-
-Upload image files to `assets/images/`. Then set, for example:
-
-```yaml
-photo: "/assets/images/profile.jpg"
-```
-
-For a publication image, set `image`, `image_alt`, and `image_caption` in that
-publication's entry in `_data/content.yml`.
-
-## Add the CV
-
-Upload it as `assets/files/CV.pdf`, then set:
-
-```yaml
-cv: "/assets/files/CV.pdf"
-```
-
+根目录的五个 `.html` 是五个页面，`_layouts/` 和 `_includes/` 是它们共用的模板。

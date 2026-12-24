@@ -1,4 +1,21 @@
-title: "Zhenhao Li | Mathematics"
-description: "Research, publications, experience, and academic activities"
-markdown: kramdown
+title: Zhenhao Li
+description: Zhenhao Li, mathematician. Optimal transport and geometric analysis on metric measure spaces.
+url: https://li-zhenhao.github.io
+baseurl: ""
+repository: li-zhenhao/li-zhenhao.github.io
 
+plugins: [jekyll-redirect-from]   # old addresses lead to the new pages
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true        # a new line in the text is a new line on the page
+
+collections:
+  writing: { output: true, permalink: /writing/:name/ }
+
+defaults:
+  - scope: { path: "", type: writing }
+    values: { layout: writing }
+
+exclude: [README.md]

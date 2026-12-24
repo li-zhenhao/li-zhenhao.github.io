@@ -1,0 +1,13 @@
+---
+layout: default
+title: Writing
+permalink: /writing/
+redirect_from: [/others.html, /others/chunxing.html]
+---
+{% assign all = site.writing | sort: 'when' | reverse %}
+<div class="wrap page">
+<h1>Writing</h1>
+<ol class="list index">{% for w in all %}
+  <li><time>{% include when.html when=w.when %}</time><a href="{{ w.url }}" lang="{% if w.lang == 'zh' %}zh-CN{% else %}{{ w.lang | default: 'en' }}{% endif %}"><h2>{{ w.title }}</h2>{% if w.summary %}<p>{{ w.summary }}</p>{% endif %}{% if w.status %}<p>{{ w.status }}</p>{% endif %}</a></li>{% endfor %}
+</ol>
+</div>

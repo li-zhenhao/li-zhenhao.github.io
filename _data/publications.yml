@@ -1,0 +1,70 @@
+# 新增论文：复制一段，粘贴到最上面，改掉内容。页面按这里的先后排列。
+# year 是 arXiv 第一版的年份。with、published、note 没有就删掉那一行。
+
+papers:
+  - year: 2026
+    title: "Entropic Ricci bounds at conic singularities and boundaries"
+    venue: "Preprint"
+    pages: "29 pages"
+    arxiv: "https://arxiv.org/abs/2611.15796"
+
+  - year: 2026
+    title: "Lipschitz volume rigidity for non-collapsed RCD spaces with boundary"
+    with: "Enrico Pasqualetto and Xin Qian"
+    venue: "Preprint"
+    pages: "40 pages"
+    arxiv: "https://arxiv.org/abs/2610.39493"
+    note: "This is my first paper without “Wasserstein distance”."
+
+  - year: 2026
+    title: "Continuity equation on metric spaces via measure-valued derivations and BV-Wasserstein curves"
+    with: "Ehsan Abedi and Timo Schultz"
+    venue: "Preprint"
+    pages: "45 pages"
+    arxiv: "https://arxiv.org/abs/2608.28586"
+    note: "The second paper in our series: “BV curves in 1-Wasserstein spaces II: continuity equation via measure-valued derivations.”"
+
+  - year: 2025
+    title: "On the rigidity of Wasserstein contraction along heat flows"
+    venue: "Preprint"
+    pages: "30 pages"
+    arxiv: "https://arxiv.org/abs/2505.02280"
+
+  - year: 2025
+    title: "Synthetic notions of Ricci flow for metric measure spaces"
+    with: "Matthias Erbar and Timo Schultz"
+    venue: "Journal of Functional Analysis"
+    pages: "73 pages"
+    arxiv: "https://arxiv.org/abs/2501.07175"
+    published: "https://doi.org/10.1016/j.jfa.2026.111661"
+
+  - year: 2022
+    title: "The globalization theorem for CD(K, N) on locally finite spaces"
+    venue: "Annali di Matematica Pura ed Applicata"
+    pages: "21 pages"
+    arxiv: "https://arxiv.org/abs/2212.07962"
+    published: "https://link.springer.com/article/10.1007/s10231-023-01352-9"
+
+  - year: 2022
+    title: "Absolutely continuous and BV-curves in 1-Wasserstein spaces"
+    with: "Ehsan Abedi and Timo Schultz"
+    venue: "Calculus of Variations and Partial Differential Equations"
+    pages: "34 pages"
+    arxiv: "https://arxiv.org/abs/2209.04268"
+    published: "https://link.springer.com/article/10.1007/s00526-023-02616-1"
+    note: "Real title: “BV curves in 1-Wasserstein spaces I: a metric superposition principle à la Lisini.”"
+
+other:
+  - year: 2026
+    title: "Optimal transport and (dynamic) synthetic curvature bounds on metric measure spaces"
+    venue: "Doctoral dissertation, Bielefeld University"
+    pages: "184 pages"
+    published: "https://pub.uni-bielefeld.de/record/3014278"
+    note: "Defended on 5 Feb. 2026."
+
+  - year: 2025
+    title: "Synthetic approaches to Ricci flows"
+    with: "Matthias Erbar, Marco Flaim, Eric Hupp, Timo Schultz and Karl-Theodor Sturm"
+    venue: "Report for SPP 2026, Geometry at Infinity"
+    pages: "20 pages"
+    arxiv: "https://arxiv.org/abs/2511.11477"

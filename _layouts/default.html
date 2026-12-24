@@ -1,0 +1,23 @@
+{%- assign me = site.data.home -%}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ me.name }}</title>
+<meta name="description" content="{{ page.summary | default: site.description | escape }}">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ me.name }}</a>
+  <nav>{% assign tabs = 'Publications,Activities,Writing' | split: ',' %}{% for t in tabs %}{% capture u %}/{{ t | downcase }}/{% endcapture %}
+    <a href="{{ u }}"{% if page.url contains u %} aria-current="page"{% endif %}>{{ t }}</a>{% endfor %}
+  </nav>
+</header>
+<main>
+{{ content }}
+</main>
+<footer class="wrap"><span>© {{ 'now' | date: '%Y' }} {{ me.name }}</span><a href="/write/" rel="nofollow">Edit</a></footer>
+</body>
+</html>

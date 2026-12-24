@@ -1,0 +1,61 @@
+# 新增一项：复制一段，粘贴到那一组的最上面，改掉内容。页面按这里的先后排列。
+
+talks:
+  - when: Jan. 2025
+    talk: "Synthetic notions of Ricci flow for metric measure spaces"
+    title: "Analysis Seminar, University of Jyväskylä"
+    place: "Jyväskylä, Finland"
+    link: "https://www.jyu.fi/en/events/analysis-seminar-zhenhao-li-university-of-bielefeld"
+
+  - when: Mar. 2023
+    talk: "On synthetic Ricci curvature bounds on metric measure spaces"
+    title: "Spectral Geometry Seminar, University of Science and Technology of China"
+    place: "Hefei, China"
+    link: "https://math.ustc.edu.cn/2023/0329/c18822a596911/pagem.htm"
+
+attended:
+  - when: Aug. 2026
+    title: "35th Jyväskylä Summer School"
+    place: "Jyväskylä, Finland"
+    link: "https://www.jyu.fi/en/study-with-us/summer-and-winter-schools/jyvaskyla-summer-school/jyvaskyla-summer-school-course-programme"
+
+  - when: Dec. 2025
+    title: "Oberwolfach Workshop: Functional Inequalities – Geometric Calculus Meets Stochastic Analysis"
+    place: "Mathematisches Forschungsinstitut Oberwolfach, Germany"
+    link: "https://www.mfo.de/www/activity/2549"
+
+  - when: Aug. 2023
+    title: "32nd Jyväskylä Summer School"
+    place: "Jyväskylä, Finland"
+    link: "https://studyguide.jyu.fi/2023/en/courseunit/matj5114/"
+
+# 收在 We may also have met at 里
+met:
+  - when: Sep. 2026
+    title: "Open Japanese-German Conference on Stochastic Analysis and Applications"
+    place: "Bielefeld, Germany"
+    link: "https://www.math.uni-bielefeld.de/ojgcsaa/"
+
+  - when: Sep. 2024
+    title: "School and Conference on Metric Measure Spaces, Ricci Curvature, and Optimal Transport"
+    place: "Varenna, Italy"
+    link: "https://sites.google.com/view/meriot2024/home"
+
+  - when: Aug. 2022
+    title: "From Dirichlet Forms to Wasserstein Geometry"
+    place: "Bonn, Germany"
+    link: "https://www.mathematics.uni-bonn.de/hcm/events/2022/from_dirichlet_forms_to_wasserstein_geometry"
+
+teaching:
+  - { when: Winter 2025, courses: [ { name: Analysis on Manifolds, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=568805054" } ] }
+  - { when: Summer 2025, courses: [ { name: Optimization and Dynamics, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=511249568&lang=EN" }, { name: Functional Analysis, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=SS2025_240051&lang=EN" } ] }
+  - { when: Winter 2024, courses: [ { name: Measure and Integration Theory, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=WS2024_240021" } ] }
+  - { when: Summer 2024, courses: [ { name: Analysis on Manifolds, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=458580357&toggleTerminAnzeige=X&lang=EN" } ] }
+  - { when: Winter 2023, courses: [ { name: Elliptic Partial Differential Equations, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=426567318" } ] }
+  - { when: Summer 2023, courses: [ { name: Functional Analysis, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=393139171&toggleTerminAnzeige=X&lang=EN" } ] }
+  - { when: Winter 2022, courses: [ { name: Stochastic Analysis, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=359634260&toggleTerminAnzeige=X" } ] }
+  - { when: Summer 2022, courses: [ { name: Functional Analysis, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=334781831&toggleTerminAnzeige=X&lang=EN" } ] }
+  - { when: Winter 2021, courses: [ { name: Optimization, url: "https://ekvv.uni-bielefeld.de/kvv_publ/publ/vd?id=290237917&toggleTerminAnzeige=X" } ] }
+
+refereeing:
+  - Journal of Functional Analysis
