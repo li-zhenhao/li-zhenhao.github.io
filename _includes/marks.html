@@ -1,0 +1,7 @@
+<!-- The research themes, each with its mark. The three legs of "rigidity" end at the corners of "curvature", so the two can be laid over each other -->
+<svg style="display: none">
+  <symbol id="pdes" viewBox="0 0 16 16"><path d="M2.4 5.9H13.6M2.4 10.5H13.6"/></symbol>
+  <symbol id="curvature" viewBox="0 0 16 16"><path d="M8 1.6A13 13 0 0 1 14.3 12.6A13 13 0 0 1 1.7 12.6A13 13 0 0 1 8 1.6Z"/></symbol>
+  <symbol id="rigidity" viewBox="0 0 16 16"><path d="M8 1.6V8.9L14.3 12.6M8 8.9L1.7 12.6"/></symbol>
+</svg>
+{% for t in site.data.home.research.themes %}<span><svg class="mark" aria-hidden="true"><use href="#{{ t.short | downcase }}"/></svg>{{ t.short }}</span> {% endfor %}

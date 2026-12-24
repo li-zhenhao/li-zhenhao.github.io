@@ -5,14 +5,15 @@ permalink: /publications/
 redirect_from: /publications.html
 ---
 <div class="wrap page">
-<h1>Publications</h1><p class="order">ordered by first arXiv version</p>
+<div class="head"><h1>Publications</h1><p class="order">ordered by first arXiv version</p>
+<p class="key">{% include marks.html %}</p></div>
 {% assign groups = 'papers,other' | split: ',' %}{% for g in groups %}
 <section class="rows"><h2>{% if g == 'papers' %}Papers{% else %}Thesis and reports{% endif %}</h2>
 <ol class="list papers">
 {%- assign last = 0 -%}
 {%- for p in site.data.publications[g] %}
   <li{% if p.year != last %} class="first"{% endif %}><time>{% if p.year != last %}{{ p.year }}{% endif %}</time>
-    <div><h3>{{ p.title | replace: 'BV-Wasserstein', '<span class="keep">BV-Wasserstein</span>' }}{% if p.with %}&ensp;<span class="with">with {{ p.with }}</span>{% endif %}</h3>
+    <div>{% if p.topic %}{% assign marks = p.topic | split: ' ' %}<svg class="mark" role="img"><title>{{ marks | join: ' and ' }}</title>{% for m in marks %}<use href="#{{ m }}"/>{% endfor %}</svg>{% endif %}<h3>{{ p.title | replace: 'BV-Wasserstein', '<span class="keep">BV-Wasserstein</span>' }}{% if p.with %}&ensp;<span class="with">with {{ p.with }}</span>{% endif %}</h3>
     <p>{% if g == 'other' or p.venue == 'Preprint' %}{{ p.venue }}{% else %}<a class="venue"{% if p.published %} href="{{ p.published }}"{% endif %}>{{ p.venue }}</a>{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}</p>
     <span class="go">{% if p.arxiv %}<a href="{{ p.arxiv }}">arXiv</a>{% endif %}{% if g == 'other' and p.published %}<a href="{{ p.published }}">Library</a>{% endif %}</span>
     {% if p.note %}<details><summary>Comment</summary><p>{{ p.note }}</p></details>{% endif %}</div>

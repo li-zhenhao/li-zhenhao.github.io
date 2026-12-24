@@ -1,1 +1,7 @@
-{%- assign when_ = include.when | append: '' -%}{%- if when_.size >= 10 -%}{%- if include.lang == 'zh' -%}{{ when_ | date: '%Y年%-m月%-d日' }}{%- else -%}{{ when_ | date: '%-d %b. %Y' | replace: 'May.', 'May' }}{%- endif -%}{%- elsif when_.size >= 7 -%}{%- assign first_ = when_ | append: '-01' -%}{%- if include.lang == 'zh' -%}{{ first_ | date: '%Y年%-m月' }}{%- else -%}{{ first_ | date: '%b. %Y' | replace: 'May.', 'May' }}{%- endif -%}{%- else -%}{{ when_ }}{%- endif -%}
+{%- comment -%} 2026-04-12 or 2026-04, written out in the language of the page {%- endcomment -%}
+{%- assign when = include.when | append: '' -%}
+{%- assign date = when | append: '-01' | slice: 0, 10 -%}
+{%- if when.size < 7 -%}{{ when }}
+{%- elsif include.lang == 'zh' -%}{{ date | date: '%Y年%-m月' }}{% if when.size > 7 %}{{ date | date: '%-d日' }}{% endif %}
+{%- else -%}{% if when.size > 7 %}{{ date | date: '%-d ' }}{% endif %}{{ date | date: '%b. %Y' | replace: 'May.', 'May' }}
+{%- endif -%}

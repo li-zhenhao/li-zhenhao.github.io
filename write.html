@@ -5,12 +5,12 @@ permalink: /write/
 lang: zh
 ---
 <style>
-body:has(.desk) .wrap { width: min(100% - 2.5rem, 76rem); }
-body:has(.desk) .stage.stage .wrap { width: 100%; }
-.desk :where(button), .desk .button { font: inherit; font-size: .95rem; background: none; border: 0; padding: .6rem 0; min-height: 44px; color: var(--soft); cursor: pointer; text-decoration: none; }
-.desk button:hover { color: var(--lake); }
+.wrap { width: min(100% - 2.5rem, 76rem); }
+.stage .wrap { width: 100%; }
+:where(button), .button { font: inherit; font-size: .95rem; background: none; border: 0; padding: .6rem 0; min-height: 44px; color: var(--soft); cursor: pointer; text-decoration: none; }
+button:hover { color: var(--lake); }
 #hint { margin-top: .7rem; }
-.bench { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; margin-top: 2rem; align-items: start; }
+.bench { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem; margin-top: 2rem; align-items: start; }
 #fields { display: flex; flex-wrap: wrap; gap: 1.1rem 1.5rem; }
 #fields label { flex: 1 1 100%; font-size: .85rem; color: var(--soft); }
 #fields label.half { flex: 1 1 40%; }
@@ -18,20 +18,20 @@ body:has(.desk) .stage.stage .wrap { width: 100%; }
 #fields textarea { min-height: 22rem; resize: vertical; line-height: 1.8; }
 #fields :is(input, select, textarea):focus { outline: 2px solid var(--lake); outline-offset: -1px; }
 .publish { display: flex; gap: 1.5rem; align-items: center; margin-top: 1.4rem; }
-.desk .button { background: var(--lake); color: var(--bg); padding: .5rem 1.6rem; display: inline-flex; align-items: center; }
-.desk .button:hover { background: var(--ink); color: var(--bg); }
+.button { background: var(--lake); color: var(--bg); padding: .5rem 1.6rem; display: inline-flex; align-items: center; }
+.button:hover { background: var(--ink); color: var(--bg); }
 .stage { border: 1px solid var(--rule); padding: 0 2rem 3rem; min-height: 34rem; overflow: hidden; }
 .stage .prose { display: block; }
 .stage .pieces:lang(zh) section { flex-basis: 33.3%; max-width: 33.3%; }
-.desk .rows { grid-template-columns: 11rem minmax(0, 1fr); margin-top: 2.2rem; }
+.rows { grid-template-columns: 11rem 1fr; margin-top: 2.2rem; }
 .files { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; }
 .files li { break-inside: avoid; }
-.desk .files button { text-align: left; padding: .35rem 0; min-height: 0; line-height: 1.4; color: var(--ink); font-family: var(--latin), var(--han), serif; }
-@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } .stage { padding-inline: 1.2rem; } .files { columns: 1; } .desk .rows { display: block; } }
+.files button { text-align: left; padding: .35rem 0; min-height: 0; line-height: 1.4; color: var(--ink); font-family: var(--latin), var(--han), serif; }
+@media (max-width: 860px) { .bench { grid-template-columns: 1fr; } .stage { padding-inline: 1.2rem; } .files { columns: 1; } .rows { display: block; } }
 @media (max-width: 1100px) { .stage .pieces:lang(zh) section { flex-basis: 50%; max-width: 50%; } }
-.desk h1 + .small { margin-top: .6rem; }
+h1 + .small { margin-top: .6rem; }
 </style>
-<div class="wrap page desk" lang="zh-CN">
+<div class="wrap page" lang="zh">
 <h1>更新网站</h1>
 <p class="small">诗和文章在这里写。其他内容直接在 GitHub 上改：{% assign base = 'https://github.com/' | append: site.repository %}
   <a href="{{ base }}/edit/main/_data/publications.yml">论文</a>、<a href="{{ base }}/edit/main/_data/activities.yml">报告、会议、教学</a>、<a href="{{ base }}/edit/main/_data/home.yml">首页</a>。</p>
@@ -56,9 +56,7 @@ body:has(.desk) .stage.stage .wrap { width: 100%; }
   <li><button type="button" data-path="{{ w.relative_path }}">{{ w.title }}</button></li>{% endfor %}
 </ul></section>
 </div>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js" integrity="sha384-jNEnTuqSGgoM4cVRjeXME34uTqvv20hwdAqBzDjqmbTZwzOIJeKLFnuBpgC8yIYU" crossorigin="anonymous"></script>
+{% include katex.html %}<script defer src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js" integrity="sha384-jNEnTuqSGgoM4cVRjeXME34uTqvv20hwdAqBzDjqmbTZwzOIJeKLFnuBpgC8yIYU" crossorigin="anonymous"></script>
 <script>
 // Writes the text of one file and hands it to GitHub, where you confirm with
 // "Commit changes". No password or token is kept here. Drafts stay in this browser.
@@ -117,7 +115,7 @@ function preview(v) {
   let body = markdown(v.body);
   if (v.form === 'poem') body = `<div class="pieces">${body.split('<h2').map((p, i) => p.trim() && `<section>${i ? '<h2' : ''}${p}</section>`).join('')}</div>`;
   else body = `<div class="body">${body}</div>`;
-  return `<article class="wrap sheet ${v.form}" lang="${v.lang === 'zh' ? 'zh-CN' : v.lang}"><header><h1>${esc(v.title || '标题')}</h1><p class="meta">${showDate(v.when, v.lang)}${v.status ? ' · ' + esc(v.status) : ''}</p></header>${body}</article>`;
+  return `<article class="wrap sheet ${v.form}" lang="${v.lang}"><header><h1>${esc(v.title || '标题')}</h1><p class="meta">${showDate(v.when, v.lang)}${v.status ? ' · ' + esc(v.status) : ''}</p></header>${body}</article>`;
 }
 
 function fileName(v) {
