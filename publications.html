@@ -12,9 +12,9 @@ redirect_from: /publications.html
 {%- assign last = 0 -%}
 {%- for p in site.data.publications[g] %}
   <li{% if p.year != last %} class="first"{% endif %}><time>{% if p.year != last %}{{ p.year }}{% endif %}</time>
-    <div><h3>{{ p.title }}</h3>
-    <p>{% if p.with %}with {{ p.with }} · {% endif %}{% if p.venue == 'Preprint' or g == 'other' %}{{ p.venue }}{% else %}<em>{{ p.venue }}</em>{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}</p>
-    <span class="go">{% if p.arxiv %}<a href="{{ p.arxiv }}">arXiv</a>{% endif %}{% if p.published %}<a href="{{ p.published }}">{% if g == 'other' %}Library{% else %}Journal{% endif %}</a>{% endif %}</span>
+    <div><h3>{{ p.title | replace: 'BV-Wasserstein', '<span class="keep">BV-Wasserstein</span>' }}{% if p.with %}&ensp;<span class="with">with {{ p.with }}</span>{% endif %}</h3>
+    <p>{% if g == 'other' or p.venue == 'Preprint' %}{{ p.venue }}{% else %}<a class="venue"{% if p.published %} href="{{ p.published }}"{% endif %}>{{ p.venue }}</a>{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}</p>
+    <span class="go">{% if p.arxiv %}<a href="{{ p.arxiv }}">arXiv</a>{% endif %}{% if g == 'other' and p.published %}<a href="{{ p.published }}">Library</a>{% endif %}</span>
     {% if p.note %}<details><summary>Comment</summary><p>{{ p.note }}</p></details>{% endif %}</div>
   </li>{% assign last = p.year %}
 {%- endfor %}
