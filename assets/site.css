@@ -12,6 +12,9 @@
   --soft: light-dark(#5b6765, #9aa8a5);
   --rule: light-dark(#dde3e1, #2a3533);
   --lake: light-dark(#0b5f5a, #7cc4bb);
+  --gold: light-dark(#8a5a00, #f2c665);
+  --glow: light-dark(#fdf4da, #2a2513);
+  --side: .18em;
   --latin: "Libertinus Serif";
   --han: "Noto Serif SC", "Songti SC", "Source Han Serif SC", SimSun;
 }
@@ -24,10 +27,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--l
 [lang|=zh] { font-family: var(--han), var(--latin), serif; }
 h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; font-weight: 400; }
 ol.list { list-style: none; }
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color .15s, text-decoration-color .15s; }
-a:hover { color: var(--lake); text-decoration-color: currentColor; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .22em; transition: .15s; transition-property: color, background, box-shadow; }
 :focus-visible { outline: 2px solid var(--lake); outline-offset: 4px; }
 .wrap { width: min(100% - 2.5rem, 52rem); margin-inline: auto; }
+.wrap p > a { --side: 0em; margin-right: .12em; } /* room for the frame before a comma */
 .small { font-size: .9rem; color: var(--soft); }
 
 /* Header and footer */
@@ -35,7 +38,7 @@ a:hover { color: var(--lake); text-decoration-color: currentColor; }
 .top a { text-decoration: none; padding-block: .4rem; }
 .top nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
 .top nav a { color: var(--soft); }
-.top nav a:hover, .top nav a[aria-current] { color: var(--lake); }
+.top nav a[aria-current] { color: var(--lake); }
 .brand[aria-current] { visibility: hidden; }
 main { min-height: 70vh; }
 footer { display: flex; justify-content: space-between; margin-top: 3.5rem; padding-block: 1rem; font-size: .85rem; color: var(--soft); }
@@ -107,7 +110,6 @@ summary { list-style: none; width: fit-content; cursor: pointer; color: var(--la
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; display: inline-block; width: 1em; margin-left: .3em; }
 details[open] > summary::after { content: "\2212"; }
-summary:hover { color: var(--ink); }
 
 /* Pages */
 .page { padding-top: 1.2rem; }
@@ -127,7 +129,6 @@ h1:lang(zh) { letter-spacing: .06em; }
 .prose > * { grid-column: 2; }
 .prose .toc { grid-column: 1; grid-row: 2; position: sticky; top: 2rem; align-self: start; margin-top: 3.2rem; padding-right: 1.5rem; display: grid; gap: .5rem; font-size: .85rem; line-height: 1.35; }
 .toc a { text-decoration: none; color: var(--soft); }
-.toc a:hover { color: var(--lake); }
 .body { margin-top: 2.8rem; max-width: 36rem; }
 .body > * + * { margin-top: 1em; }
 .body h2 { font-size: 1.45rem; line-height: 1.3; margin-top: 1.9em; }
@@ -153,6 +154,15 @@ blockquote:lang(zh) { font-style: normal; }
 .pieces:lang(zh) section { writing-mode: vertical-rl; flex: 1 0 25%; max-width: 25%; min-height: 20rem; margin: 0; }
 .pieces:lang(zh) h2 { margin: 0 0 0 1.3rem; }
 .pieces:lang(zh) p + p { margin-right: 1.6rem; }
+
+/* Under the mouse, anything clickable turns gold inside a thin frame. Shadows draw the frame, so nothing moves */
+@media (hover: hover) {
+  main a:not(.button):hover, .top a[href]:hover, footer a:hover, main summary:hover {
+    color: var(--gold); background: var(--glow); text-decoration-color: transparent; border-color: transparent; border-radius: 1px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    box-shadow: calc(-1 * var(--side)) 0 0 .1em var(--glow), var(--side) 0 0 .1em var(--glow), calc(-1 * var(--side)) 0 0 calc(.1em + 1px) var(--gold), var(--side) 0 0 calc(.1em + 1px) var(--gold);
+  }
+}
 
 @media (max-width: 760px) {
   .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1.2rem; }
