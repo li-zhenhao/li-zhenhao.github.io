@@ -7,7 +7,7 @@ papers:
     title: "Entropic Ricci bounds at conic singularities and boundaries"
     topic: curvature rigidity
     venue: "Preprint"
-    pages: "29 pages"
+    pages: "30 pages"
     arxiv: "https://arxiv.org/abs/2611.15796"
 
   - year: 2026
@@ -76,3 +76,4 @@ other:
     venue: "Report for SPP 2026, Geometry at Infinity"
     pages: "20 pages"
     arxiv: "https://arxiv.org/abs/2511.11477"
+    published: "https://link.springer.com/book/10.1007/978-3-032-29776-1"
